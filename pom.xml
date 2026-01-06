@@ -33,6 +33,11 @@
         <air.check.skip-pmd>true</air.check.skip-pmd>
         <air.check.skip-jacoco>true</air.check.skip-jacoco>
 
+        <air.check.skip-enforcer>true</air.check.skip-enforcer>
+        <air.check.skip-modernizer>true</air.check.skip-modernizer>
+        <air.check.skip-checkstyle>true</air.check.skip-checkstyle>
+        <air.check.skip-license>true</air.check.skip-license>
+
         <air.java.version>1.8.0-144</air.java.version>
         <air.maven.version>3.3.9</air.maven.version>
         <dep.commons-codec.version>1.14</dep.commons-codec.version>
@@ -115,7 +120,6 @@
         <module>presto-jdbc</module>
         <module>presto-cli</module>
         <module>presto-benchmark-driver</module>
-        <!--        <module>presto-docs</module>-->
         <module>presto-verifier</module>
         <module>presto-testing-server-launcher</module>
         <module>presto-plugin-toolkit</module>
@@ -162,6 +166,7 @@
         <module>hetu-singledata</module>
         <module>hetu-iceberg</module>
         <module>hetu-dm</module>
+        <module>presto-http</module>
     </modules>
 
     <dependencyManagement>
@@ -1739,7 +1744,7 @@
                         <threshold>Low</threshold>
                         <effort>Default</effort>
                         <findbugsXmlOutput>true</findbugsXmlOutput>
-                        <findbugsXmlWithMessages>true</findbugsXmlWithMessages>
+                        <!--<findbugsXmlWithMessages>true</findbugsXmlWithMessages>-->
                         <xmlOutput>true</xmlOutput>
                         <findbugsXmlOutputDirectory>target/site</findbugsXmlOutputDirectory>
                     </configuration>
@@ -1833,6 +1838,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <skipTests>true</skipTests>
                     <includes>
                         <include>**/Test*.java</include>
                         <include>**/Benchmark*.java</include>

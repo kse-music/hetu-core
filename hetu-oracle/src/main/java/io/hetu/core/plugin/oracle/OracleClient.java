@@ -538,7 +538,10 @@ public class OracleClient
                         columnMapping = Optional.of(bigintColumnMapping());
                     }
                 }
-                if (columnSize == 0 && decimalDigits == INVALID_DECIMAL_DIGITS && this.numberDefaultScale >= 0) {
+                if (columnSize == 0 && decimalDigits == 0) {
+                    columnMapping = Optional.of(doubleColumnMapping());
+                }
+                else if (columnSize == 0 && decimalDigits == INVALID_DECIMAL_DIGITS && this.numberDefaultScale >= 0) {
                     columnMapping = Optional.of(
                             decimalColumnMapping(createDecimalType(Decimals.MAX_PRECISION, this.numberDefaultScale)));
                 }
